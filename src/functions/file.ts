@@ -17,7 +17,7 @@ export async function getFile(
   context.log(`Http function processed request for url "${request.url}"`);
 
   const path: string = request.params.path;
-  
+
   try {
     // TODO replace connection string with DefaultAzureCredential in production
     const connectionString = "connectionstringhere";
@@ -75,7 +75,7 @@ export async function uploadFile(
     context.log("container client created");
     await containerClient.createIfNotExists();
 
-    const assignmentId = request.params.id;
+    const assignmentId = request.query.get("id") || "1";
     context.log(`assignmentId: ${assignmentId}`);
     const fileName =
       request.headers.get("x-file-name") ||
